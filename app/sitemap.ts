@@ -144,6 +144,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const spoonPipeArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/what-is-a-spoon-pipe`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
   const guidePages: MetadataRoute.Sitemap = [...GUIDE_REGISTRY, ...DELIVERY_GUIDE_REGISTRY].map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
     lastModified: now,
@@ -183,6 +192,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...disposableVapeArticle,
     ...handTrimmedArticle,
     ...oneHitterArticle,
+    ...spoonPipeArticle,
     ...seoPages,
     ...fleetArticlePages,
   ]);
