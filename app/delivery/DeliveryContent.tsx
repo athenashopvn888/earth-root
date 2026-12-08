@@ -8,6 +8,7 @@ import Footer from "../components/Footer";
 import menu from "./delivery-menu.json";
 import styles from "./delivery.module.css";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
+import { DELIVERY_CATALOG_URL, productsFromCatalogPayload, type PricedDeliveryProduct } from "../lib/deliveryCatalogParse";
 import EarthRootWebChat from "./EarthRootWebChat";
 import NearMeFaq from "../components/NearMeFaq";
 import nearMeFaq from "../lib/nearMeFaq.json";
@@ -56,8 +57,8 @@ function ProductPricing({ product }: { product: Product }) {
   </div>;
 }
 
-export default function DeliveryContent() {
-  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+export default function DeliveryContent({ initialProducts }: { initialProducts?: PricedDeliveryProduct[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts && initialProducts.length > 0 ? initialProducts as Product[] : fallbackProducts);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
@@ -78,10 +79,11 @@ export default function DeliveryContent() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("https://milestone-1-demo.vercel.app/api/catalog?store=ER", { signal: controller.signal })
+    fetch(DELIVERY_CATALOG_URL, { signal: controller.signal })
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50 && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) setProducts(payload.products);
+        const accepted = productsFromCatalogPayload(payload);
+        if (accepted) setProducts(accepted as Product[]);
       })
       .catch(() => {});
     return () => controller.abort();
