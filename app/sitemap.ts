@@ -153,6 +153,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const borosilicateArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/what-is-borosilicate-glass`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
   const guidePages: MetadataRoute.Sitemap = [...GUIDE_REGISTRY, ...DELIVERY_GUIDE_REGISTRY].map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
     lastModified: now,
@@ -193,6 +202,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...handTrimmedArticle,
     ...oneHitterArticle,
     ...spoonPipeArticle,
+    ...borosilicateArticle,
     ...seoPages,
     ...fleetArticlePages,
   ]);
