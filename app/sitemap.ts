@@ -162,6 +162,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const shakeVsSmallsArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/shake-vs-smalls-buyers-guide-etobicoke`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
   const guidePages: MetadataRoute.Sitemap = [...GUIDE_REGISTRY, ...DELIVERY_GUIDE_REGISTRY].map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
     lastModified: now,
@@ -203,6 +212,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...oneHitterArticle,
     ...spoonPipeArticle,
     ...borosilicateArticle,
+    ...shakeVsSmallsArticle,
     ...seoPages,
     ...fleetArticlePages,
   ]);
