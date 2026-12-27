@@ -12,6 +12,7 @@ import Link from "next/link";
 import styles from "./Navbar.module.css";
 import GoogleReviewButton from "./GoogleReviewButton";
 import FlowerBogoStrip from "./FlowerBogoStrip";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 
 const ALL_LINKS: { href: string; label: string; featured?: boolean }[] = [
   { href: "/exotic-weed", label: "Exotic Weed" },
@@ -45,6 +46,7 @@ export default function Navbar() {
   const advanceScrollBar = () => { const scrollBar = scrollBarRef.current; if (!scrollBar) return; const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; scrollBar.scrollBy({ left: Math.max(180, scrollBar.clientWidth * 0.75), behavior: reduceMotion ? "auto" : "smooth" }); };
 
   return (
+    <>
     <nav className={styles.navbar} id="main-nav">
       {/* Top bar — logo + open now */}
       <div className={styles.topBar}>
@@ -101,5 +103,7 @@ export default function Navbar() {
       <CohortDeliveryActions />
       {pathname !== "/" ? <FlowerBogoStrip /> : null}
     </nav>
+    <SixRedLeafTopBanner />
+    </>
   );
 }

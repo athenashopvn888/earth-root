@@ -1,12 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
 import styles from "./SixRedLeafTopBanner.module.css";
 
 const DESKTOP_SRC = "/images/sixredleaf-delivery-desktop.webp";
 const MOBILE_SRC = "/images/sixredleaf-delivery-mobile.webp";
-const OFFSET_VAR = "--sixredleaf-visible-bottom";
 
 function isTvBoardPath(pathname: string | null): boolean {
   if (!pathname) return false;
@@ -18,56 +16,14 @@ function isTvBoardPath(pathname: string | null): boolean {
   );
 }
 
-function setVisibleBottom(px: number) {
-  document.documentElement.style.setProperty(OFFSET_VAR, `${Math.max(0, Math.round(px))}px`);
-}
-
 export default function SixRedLeafTopBanner() {
   const pathname = usePathname();
-  const bannerRef = useRef<HTMLAnchorElement>(null);
-  const hidden = isTvBoardPath(pathname);
-
-  useLayoutEffect(() => {
-    if (hidden) {
-      document.documentElement.style.removeProperty(OFFSET_VAR);
-      return;
-    }
-
-    const banner = bannerRef.current;
-    if (!banner) return;
-
-    let frame = 0;
-    const update = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        setVisibleBottom(banner.getBoundingClientRect().bottom);
-      });
-    };
-
-    update();
-    const resizeObserver = new ResizeObserver(update);
-    resizeObserver.observe(banner);
-    window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("load", update);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("load", update);
-      document.documentElement.style.removeProperty(OFFSET_VAR);
-    };
-  }, [hidden, pathname]);
-
-  if (hidden) return null;
+  if (isTvBoardPath(pathname)) return null;
 
   return (
-    <>
+    <div className={styles.wrap} data-sixredleaf-top-banner="">
       <a
-        ref={bannerRef}
         className={styles.banner}
-        data-sixredleaf-top-banner=""
         href="https://sixredleaf.com/delivery"
         target="_blank"
         rel="sponsored noopener noreferrer"
@@ -92,7 +48,6 @@ export default function SixRedLeafTopBanner() {
           />
         </picture>
       </a>
-      <div className={styles.spacer} data-sixredleaf-announcement-spacer="" aria-hidden="true" />
-    </>
+    </div>
   );
 }
