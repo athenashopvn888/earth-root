@@ -1,7 +1,7 @@
 import { allFlowers, allItems, type FlowerProduct, type ItemProduct } from "./products";
 import { filterCigaretteItems } from "./siteConfig";
 import { STORE } from "./storeIdentity";
-import { getTvData } from "./tvStock";
+import { getTvData } from "./fullPos";
 
 export interface WebMenuData {
   flowers: FlowerProduct[];
@@ -63,8 +63,8 @@ export async function getWebMenuData(): Promise<WebMenuData> {
   ]);
 
   return {
-    flowers: flowersResult.body as FlowerProduct[],
-    items: filterCigaretteItems(itemsResult.body as ItemProduct[]),
+    flowers: flowersResult.body as unknown as FlowerProduct[],
+    items: filterCigaretteItems(itemsResult.body as unknown as ItemProduct[]),
     source: flowersResult.headers["x-tv-data-source"],
     stockDate: flowersResult.headers["x-tv-data-as-of"],
   };

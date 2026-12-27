@@ -1,3 +1,4 @@
+import RefreshStoreMenu from "./components/RefreshStoreMenu";
 import { cigaretteSafeContent, SHOW_CIGARETTES } from "./lib/siteConfig";
 import CigaretteStateProvider from "./components/CigaretteStateProvider";
 import FleetContentProvider from "./components/fleet/FleetContentProvider";
@@ -166,6 +167,7 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        <RefreshStoreMenu />
         <FleetContentProvider value={{ active: fleet.active, version: fleet.version, nap: fleet.nap }}>
           <CigaretteStateProvider value={{ ...cigarettes, web: SHOW_CIGARETTES ? cigarettes.web : false }}>
             <DeliveryAnnouncement />
