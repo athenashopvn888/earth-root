@@ -11,6 +11,7 @@ import { getFleetContent } from "./lib/fleetContent";
 import type { Metadata } from "next";
 import "./globals.css";
 import DeliveryAnnouncement from "./components/DeliveryAnnouncement";
+import SixRedLeafTopBanner from "./components/SixRedLeafTopBanner";
 import {
   HOME_FAQS,
   cannabisStoreJsonLd,
@@ -170,6 +171,7 @@ export default async function RootLayout({
         <RefreshStoreMenu />
         <FleetContentProvider value={{ active: fleet.active, version: fleet.version, nap: fleet.nap }}>
           <CigaretteStateProvider value={{ ...cigarettes, web: SHOW_CIGARETTES ? cigarettes.web : false }}>
+            <SixRedLeafTopBanner />
             <DeliveryAnnouncement />
             {children}
             <FullNameNap />

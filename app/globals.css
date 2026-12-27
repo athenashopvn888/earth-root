@@ -8,7 +8,7 @@
 /* -- CSS Variables -- */
 .deliveryAnnouncement {
   position: fixed;
-  top: 0;
+  top: var(--sixredleaf-visible-bottom, 0px);
   right: 0;
   left: 0;
   z-index: 1100;
@@ -30,7 +30,7 @@
 }
 
 body > .deliveryAnnouncement ~ * nav {
-  top: var(--delivery-announcement-height) !important;
+  top: calc(var(--sixredleaf-visible-bottom, 0px) + var(--delivery-announcement-height)) !important;
 }
 
 .deliveryAnnouncement:hover,
@@ -46,6 +46,7 @@ body > .deliveryAnnouncement ~ * nav {
 }
 
 :root {
+  --sixredleaf-visible-bottom: 0px;
   --delivery-announcement-height: 42px;
   --mobile-action-bar-height: 0px;
   /* Core palette - clean white */
@@ -133,6 +134,24 @@ body {
   overflow-x: hidden;
   min-height: 100vh;
   padding-top: var(--delivery-announcement-height);
+}
+
+html:has([data-sixredleaf-top-banner]) {
+  --sixredleaf-visible-bottom: 100vw;
+}
+
+@media (min-width: 768px) {
+  html:has([data-sixredleaf-top-banner]) {
+    --sixredleaf-visible-bottom: calc(min(100vw, 1440px) / 3);
+  }
+}
+
+body:has([data-sixredleaf-top-banner]) {
+  padding-top: 0;
+}
+
+body:has(#home-delivery-heading) [data-sixredleaf-announcement-spacer] {
+  display: none;
 }
 
 @media (max-width: 768px) {

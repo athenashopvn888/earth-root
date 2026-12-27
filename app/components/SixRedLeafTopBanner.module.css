@@ -1,0 +1,48 @@
+.banner {
+  display: block;
+  width: 100%;
+  background: #1a0606;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.banner:focus-visible {
+  outline: 3px solid #f5d76e;
+  outline-offset: -3px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.spacer {
+  display: block;
+  width: 100%;
+  height: var(--delivery-announcement-height, 42px);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .image {
+    width: min(100%, 1440px);
+    max-width: 1440px;
+    aspect-ratio: 1440 / 480;
+  }
+}
+
+@media (max-width: 767px) {
+  .banner {
+    width: 100%;
+  }
+
+  .image {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+}
