@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 import styles from "./SixRedLeafTopBanner.module.css";
+import { useSixRedLeafBannerConfig } from "./useSixRedLeafBannerConfig";
 
 const DESKTOP_SRC = "/images/sixredleaf-delivery-desktop.webp";
 const MOBILE_SRC = "/images/sixredleaf-delivery-mobile.webp";
@@ -20,7 +21,8 @@ function isTvBoardPath(pathname: string | null): boolean {
 export default function SixRedLeafTopBanner() {
   const pathname = usePathname();
   const wrapRef = useRef<HTMLDivElement>(null);
-  const hidden = isTvBoardPath(pathname);
+  const srl = useSixRedLeafBannerConfig();
+  const hidden = isTvBoardPath(pathname) || !srl.visible;
 
   useLayoutEffect(() => {
     if (hidden) return;
@@ -60,7 +62,7 @@ export default function SixRedLeafTopBanner() {
     <div ref={wrapRef} className={styles.wrap} data-sixredleaf-top-banner="">
       <a
         className={styles.banner}
-        href="https://sixredleaf.com/delivery"
+        href={srl.href}
         target="_blank"
         rel="sponsored noopener noreferrer"
         aria-label="SixRedLeaf Smoke Shop - Native Smoke Delivery (Sponsored)"
@@ -68,13 +70,13 @@ export default function SixRedLeafTopBanner() {
         <picture>
           <source
             media="(min-width: 768px)"
-            srcSet={DESKTOP_SRC}
+            srcSet={srl.desktopImage ?? DESKTOP_SRC}
             width={1440}
             height={480}
           />
           <img
             className={styles.image}
-            src={MOBILE_SRC}
+            src={srl.mobileImage ?? MOBILE_SRC}
             alt="Native cigarette carton delivery Toronto - Six Red Leaf (Sponsored)"
             width={800}
             height={800}
